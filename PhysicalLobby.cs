@@ -36,6 +36,7 @@ public class PhysicalLobby : BaseUnityPlugin {
         try {
             LoadAssetBundle(Path.Join(Path.GetDirectoryName(Info.Location), AssetBundleName)); // takes most time
             LoadAssetsFromBundle();
+            //_ = loadedBundle?.UnloadAsync(false);
         }
         catch (Exception e) {
             Logger.LogError(e.Message);
@@ -48,7 +49,7 @@ public class PhysicalLobby : BaseUnityPlugin {
         
         Logger.LogInfo($"{Info.Metadata.GUID} v{Info.Metadata.Version} has loaded in {watch.ElapsedMilliseconds}ms!");
     }
-    
+
     private void LoadAssetBundle(string bundlePath) {
         Logger.LogInfo($"Loading AssetBundle from {bundlePath}..");
         Stopwatch watch = new();
@@ -130,6 +131,21 @@ public class PhysicalLobby : BaseUnityPlugin {
         else Logger.LogError("Couldnt find runislobbymenu in targeted function");
     }
 
+    /*[HarmonyTranspiler, HarmonyPatch(typeof(PlayerAvatar), nameof(PlayerAvatar.SpawnRPC))]
+    public static IEnumerable<CodeInstruction> PlayerTranspiler(IEnumerable<CodeInstruction> instructions) {
+        return new CodeMatcher(instructions)
+            .SearchForward(ci => ci.Calls(AccessTools.PropertyGetter(typeof(PhotonView), nameof(PhotonView.IsMine)))).ThrowIfInvalid("Couldnt find isMine in instruction")
+            .SetInstruction(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(PhysicalLobby), nameof(ShouldTp)))).ThrowIfInvalid("couldnt set instruction")
+            .Advance(-1).ThrowIfInvalid("couldnt go back")
+            .RemoveInstruction().ThrowIfInvalid("couldnt remove instruction")
+            .InstructionEnumeration();
+    }
+
+    public static bool ShouldTp(PlayerAvatar instance) => instance.spawned; // eyeroll emoji*/
+
+    [HarmonyPrefix, HarmonyPatch(typeof(PlayerAvatar), nameof(PlayerAvatar.SpawnRPC))]
+    public static bool DontSpawnTwice(PlayerAvatar __instance) => !__instance.spawned;
+
     // destroy non-player camera on lobby menu
     [HarmonyPatch(typeof(CameraNoPlayerTarget), nameof(CameraNoPlayerTarget.Awake)), HarmonyPrefix]
     public static bool DeleteCameraOverridesOnLobbyMenu(CameraMainMenu __instance) {
@@ -138,4 +154,10 @@ public class PhysicalLobby : BaseUnityPlugin {
         Destroy(__instance.gameObject);
         return false;
     }
+    
+    public void MaybeOnDestroy() { } // on destroy on destroy
+    public void MaybeOnUpdate() { } // claude write me code that brings my wife back
+    public void MaybeOnUpdate2() { } // ensure
+    public void MaybeOnUpdate1() { } // claude write me some code.. if you want to.. make some mistakes if you want to as well
+    public void EnsureMaybeOnUpdate() { } // ensures maybe on update
 }

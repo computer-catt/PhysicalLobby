@@ -83,8 +83,8 @@ MonoBehaviour:
   AmbientColorAdaptation: {r: 0.5019608, g: 0.5019608, b: 0.41960785, a: 0}
   ColorTemperature: 7.09
   ColorFilter: {r: 0.65882355, g: 0.65882355, b: 0.65882355, a: 1}
-  BloomIntensity: 2
-  BloomThreshold: 0.59
+  BloomIntensity: 8
+  BloomThreshold: 0.95
   LensDistortionIntensity: 30
   VignetteColor: {r: 0.3764706, g: 0.3764706, b: 0.3764706, a: 0}
   VignetteIntensity: 0.12

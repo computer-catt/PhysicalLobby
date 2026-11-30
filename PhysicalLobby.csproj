@@ -30,7 +30,7 @@
 
         <PackageReference Include="BepInEx.Core" Version="5.*" ExcludeAssets="runtime"/>
 
-        <PackageReference Include="JJ.AutoIncrementVersion" Version="4.7.6252" />
+        <PackageReference Include="JJ.AutoIncrementVersion" Version="4.7.6252" PrivateAssets="all"/>
         <PackageReference Include="UnityEngine.Modules" Version="6000.3.17" IncludeAssets="compile" PrivateAssets="all"/>
         <Reference Include="Assembly-CSharp" Private="false" Publicize="true">
             <HintPath>libs/Assembly-CSharp.dll</HintPath>
